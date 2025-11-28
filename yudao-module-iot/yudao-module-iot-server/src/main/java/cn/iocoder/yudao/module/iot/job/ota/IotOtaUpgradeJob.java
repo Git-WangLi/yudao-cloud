@@ -12,10 +12,10 @@ import cn.iocoder.yudao.module.iot.service.device.IotDeviceService;
 import cn.iocoder.yudao.module.iot.service.ota.IotOtaFirmwareService;
 import cn.iocoder.yudao.module.iot.service.ota.IotOtaTaskRecordService;
 import com.xxl.job.core.handler.annotation.XxlJob;
-import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,7 +36,7 @@ public class IotOtaUpgradeJob {
     @Resource
     private IotDeviceService deviceService;
 
-    @XxlJob("deviceOfflineCheckJob")
+    @XxlJob("deviceUpgradeJob")
     @TenantJob // 多租户
     public String execute(String param) throws Exception {
         // 1. 查询待推送的 OTA 升级记录

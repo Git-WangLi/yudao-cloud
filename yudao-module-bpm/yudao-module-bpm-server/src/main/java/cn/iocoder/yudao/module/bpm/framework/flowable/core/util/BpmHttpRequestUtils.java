@@ -66,7 +66,7 @@ public class BpmHttpRequestUtils {
         }
         // 3.2 解析返回值, 返回值必须符合 CommonResult 规范。
         CommonResult<Map<String, Object>> respResult = JsonUtils.parseObjectQuietly(responseEntity.getBody(),
-                new TypeReference<>() {});
+                new TypeReference<CommonResult<Map<String, Object>>>() {});
         if (respResult == null || !respResult.isSuccess()) {
             return;
         }
@@ -80,6 +80,13 @@ public class BpmHttpRequestUtils {
 
     public static void executeBpmHttpRequest(BpmProcessInstanceStatusEvent event,
                                              String url) {
+        RestTemplate restTemplate = SpringUtils.getBean(RestTemplate.class);
+        executeBpmHttpRequest(event, url, restTemplate);
+    }
+
+    public static void executeBpmHttpRequest(BpmProcessInstanceStatusEvent event,
+                                             String url,
+                                             RestTemplate restTemplate) {
         // 1.1 设置请求头
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -102,7 +109,6 @@ public class BpmHttpRequestUtils {
 //        }
 
         // 2. 发起请求
-        RestTemplate restTemplate = SpringUtils.getBean(RestTemplate.class);
         sendHttpRequest(url, headers, event, restTemplate);
     }
 

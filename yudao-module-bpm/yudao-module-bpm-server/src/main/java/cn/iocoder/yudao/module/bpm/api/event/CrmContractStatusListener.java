@@ -1,8 +1,11 @@
 package cn.iocoder.yudao.module.bpm.api.event;
 
 import cn.iocoder.yudao.module.bpm.framework.flowable.core.util.BpmHttpRequestUtils;
-import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.client.RestTemplate;
+
+import javax.annotation.Resource;
+import javax.validation.Valid;
 
 /**
  * 合同审批的结果的监听器实现类
@@ -10,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
  * @author 芋道源码
  */
 public class CrmContractStatusListener extends BpmProcessInstanceStatusEventListener {
+
+    @Resource
+    private RestTemplate loadBalancedRestTemplate;
 
     @Override
     public String getProcessDefinitionKey() {
@@ -19,7 +25,8 @@ public class CrmContractStatusListener extends BpmProcessInstanceStatusEventList
     @Override
     public void onEvent(@RequestBody @Valid BpmProcessInstanceStatusEvent event) {
         BpmHttpRequestUtils.executeBpmHttpRequest(event,
-                "http://crm-server/rpc-api/crm/contract/update-audit-status");
+                "http://crm-server/rpc-api/crm/contract/update-audit-status",
+                loadBalancedRestTemplate);
     }
 
 }
